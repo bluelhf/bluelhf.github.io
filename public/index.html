@@ -1,235 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
-<title>Ilari's web site</title>
-<meta charset="utf-8">
-<meta property="og:title" content="Ilari" />
-<meta property="og:type" content="profile" />
-<meta property="og:description" content="My web site :)" />
-<meta property="og:url" content="https://ilari.ri.it" />
-<meta property="profile:first_name" content="Ilari">
-<meta property="profile:last_name" content="Suhonen">
-<meta property="profile:gender" content="male">
-<meta property="profile:username" content="bluelhf">
-<meta property="og:image" content="/assets/hello_kitty_onesie/w_100.webp" />
-<link rel="icon" href="/assets/hello_kitty_onesie.webp" />
-<meta name="description" content="Ilari's web site">
+<head>
+	<title>Ilari's web site</title>
+	<meta charset="utf-8">
+	<meta property="og:title" content="Ilari" />
+	<meta property="og:type" content="profile" />
+	<meta property="og:description" content="My web site :)" />
+	<meta property="og:url" content="https://ilari.ri.it" />
+	<meta property="profile:first_name" content="Ilari">
+	<meta property="profile:last_name" content="Suhonen">
+	<meta property="profile:gender" content="male">
+	<meta property="profile:username" content="bluelhf">
+	<meta property="og:image" content="/assets/hello_kitty_onesie/w_100.webp" />
+	<link rel="icon" href="/assets/hello_kitty_onesie.webp" />
+	<link rel="preconnect" href="https://api.listenbrainz.org" />
+	<link rel="preconnect" href="https://api.testaustime.fi" />
+	<meta name="description" content="Ilari's web site">
 
-<!-- we are mobile-optimised :) -->
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<!-- we are mobile-optimised :) -->
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<style>
+	@font-face {
+		font-family: "Fira Mono";
+		font-display: swap;
+		src: url("fonts/FiraMono-Regular.woff2") format("woff2");
+	}
 
-<style>
-@font-face {
-	font-family: "Fira Mono";
-	font-display: swap;
-	src: url("fonts/FiraMono-Regular.woff2") format("woff2");
-}
-
-html {
-	font-family: "Fira Mono", monospace;
-	background-color: #282828;
-	color: #ebdbb2;
-	font-size: 120%;
-}
-
-body {
-	margin: 1rem;
-}
-
-main {
-	margin: auto;
-	max-width: 1000px;
-}
-
-.logo {
-	width: 15em;
-	aspect-ratio: 1 / 1;
-	float: right;
-	border-radius: 50%;
-}
-
-/* mobile */
-@media (width <= 1000px) {
 	html {
-		font-size: 80%;
+		font-family: "Fira Mono", monospace;
+		background-color: #282828;
+		color: #ebdbb2;
+		font-size: 20px;
+	}
+
+	body {
+		margin: 1rem;
+	}
+
+	main {
+		margin: auto;
+		max-width: 1000px;
 	}
 
 	.logo {
-		float: none;
+		width: 15em;
+		aspect-ratio: 1 / 1;
+		float: right;
 		border-radius: 50%;
 	}
 
-	.logo-container {
-		margin: 2rem 0 2rem 0;
+	/* mobile */
+	@media (width <= 1000px) {
+		html {
+			font-size: 12px;
+		}
+
+		.logo {
+			float: none;
+			border-radius: 50%;
+		}
+
+		.logo-container {
+			margin: 2rem 0 2rem 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+	}
+
+	a {
+		color: #83a598;
+	}
+
+	a:visited {
+		color: #d3869b;
+	}
+
+	.inline-code {
+		background-color: #1d2021;
+		font-family: inherit;
+		border-radius: 5px;
+		padding: 2.5px;
+	}
+
+	.code-block {
+		font-size: 80%;
+		display: inline-block;
+		overflow: scroll;
+		width: 100%;
+	}
+
+	.foldable {
+		display: grid;
+		/* at most 2 columns of at least 490px */
+		grid-template-columns: repeat(auto-fill, minmax(490px, 1fr));
+		grid-gap: 1rem;
+		width: 100%;
+	}
+
+	@media screen and (width <= 500px) {
+		.foldable {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.column {
+		display: flex;
+		flex-direction: column;
+		
+		max-height: 25rem;
+		overflow-y: scroll;
+	}
+
+	.flexible {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.growing {
+		flex-grow: 1;
+	}
+
+	.noverflow {
+		overflow: hidden;
+	}
+
+	.block-minimum-padded {
+		/* lines + heading + margin + padding */
+		min-height: calc(6lh + 2em + 2em + 2em);
+	}
+
+	.block-minimum-height {
+		min-height: 800px;
+		border-bottom: 1px solid #1d2021;
+	}
+
+	noscript:has(> iframe) + .code-block {
+		display: none;
+	}
+
+	.detail {
+		font-size: small;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		justify-content: center;
+		text-align: center;
 	}
-}
 
-.profile-container {
-	display: flex;
-	align-items: center;
-	font-size: large;
-	gap: .4em;
-}
-
-.profile {
-	width: 1em;
-	aspect-ratio: 1 / 1;
-	border-radius: 50%;
-}
-
-a {
-	color: #83a598;
-}
-
-a:visited {
-	color: #d3869b;
-}
-
-.inline-code {
-	background-color: #1d2021;
-	border-radius: 5px;
-	padding: 2.5px;
-}
-
-.code-block {
-	display: inline-block;
-	overflow: scroll;
-	width: 100%;
-}
-
-.foldable {
-	display: grid;
-	/* at most 2 columns of at least 490px */
-	grid-template-columns: repeat(auto-fill, minmax(490px, 1fr));
-	grid-gap: 1rem;
-	width: 100%;
-}
-
-@media screen and (width <= 500px) {
-	.foldable {
-		grid-template-columns: 1fr;
+	.detail p {
+		margin: 0.5em 0;
 	}
-}
 
-.column {
-	display: flex;
-	flex-direction: column;
-	
-	max-height: 25rem;
-	overflow-y: scroll;
-}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		border: 0;
+		white-space: nowrap;
+	}
+	</style>
 
-.flexible {
-	display: flex;
-	flex-direction: column;
-}
+	<style>/*!
+		Theme: Gruvbox dark, hard
+		Author: Dawid Kurek (dawikur@gmail.com), morhetz (https://github.com/morhetz/gruvbox)
+		License: ~ MIT (or more permissive) [via base16-schemes-source]
+		Maintainer: @highlightjs/core-team
+		Version: 2021.09.0
+	*/pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#d5c4a1;background:#1d2021}.hljs ::selection,.hljs::selection{background-color:#504945;color:#d5c4a1}.hljs-comment{color:#665c54}.hljs-tag{color:#bdae93}.hljs-operator,.hljs-punctuation,.hljs-subst{color:#d5c4a1}.hljs-operator{opacity:.7}.hljs-bullet,.hljs-deletion,.hljs-name,.hljs-selector-tag,.hljs-template-variable,.hljs-variable{color:#fb4934}.hljs-attr,.hljs-link,.hljs-literal,.hljs-number,.hljs-symbol,.hljs-variable.constant_{color:#fe8019}.hljs-class .hljs-title,.hljs-title,.hljs-title.class_{color:#fabd2f}.hljs-strong{font-weight:700;color:#fabd2f}.hljs-addition,.hljs-code,.hljs-string,.hljs-title.class_.inherited__{color:#b8bb26}.hljs-built_in,.hljs-doctag,.hljs-keyword.hljs-atrule,.hljs-quote,.hljs-regexp{color:#8ec07c}.hljs-attribute,.hljs-function .hljs-title,.hljs-section,.hljs-title.function_,.ruby .hljs-property{color:#83a598}.diff .hljs-meta,.hljs-keyword,.hljs-template-tag,.hljs-type{color:#d3869b}.hljs-emphasis{color:#d3869b;font-style:italic}.hljs-meta,.hljs-meta .hljs-keyword,.hljs-meta .hljs-string{color:#d65d0e}.hljs-meta .hljs-keyword,.hljs-meta-keyword{font-weight:700}</style>
 
-.growing {
-	flex-grow: 1;
-}
+	<script type="module">
+		window.a11y = {
+			copyFingerprint: () => {
+				const fingerprint = document.getElementById("pgp-fingerprint").innerText;
+				navigator.clipboard.writeText(fingerprint).then(() => {
+					alert("Fingerprint copied to clipboard!");
+				}).catch(err => {
+					alert("Failed to copy fingerprint: " + err);
+				});
+			},
+			announceFingerprint: () => {
+				const toNatoAlphabet = (char) => {
+					return {
+						'0': 'Zero',    '1': 'One',   '2': 'Two',
+						'3': 'Three',   '4': 'Four',  '5': 'Five',
+						'6': 'Six',     '7': 'Seven', '8': 'Eight',
+						'9': 'Niner',   'A': 'Alpha', 'B': 'Bravo',
+						'C': 'Charlie', 'D': 'Delta', 'E': 'Echo',
+						'F': 'Foxtrot'
+					}[char.toUpperCase()] || char;
+				};
+				const fingerprint = document.getElementById("pgp-fingerprint").innerText;
+				const announcer = document.getElementById("fingerprint-announcer");
+				announcer.innerText = "";
+				setTimeout(() => {
+					announcer.innerText = "The fingerprint is " + fingerprint.split('').map(toNatoAlphabet).join(' ').replaceAll('  ', '. ');
+				}, 100);
+			}
+		};
+	</script>
 
-.noverflow {
-	overflow: hidden;
-}
+	<script type="module">
+		const API_URL = "https://api.listenbrainz.org/1/user/ilari/playing-now";
+		const response = fetch(API_URL);
+		import hljs from './libs/highlight.js/11.9.0/es/highlight.min.js';
+		const code = document.getElementById("now-playing");
 
-.block-minimum-padded {
-	/* lines + heading + margin + padding */
-	min-height: calc(6lh + 2em + 2em + 2em);
-}
+		addEventListener("load", async () => {
+			const json = await (await response).json();	
+			
+			code.textContent = JSON.stringify(json, ["payload", "listens", "track_metadata", "artist_name", "release_name", "track_name"], "  ");
 
-noscript:has(> iframe) + .code-block {
-	display: none;
-}
+			code.removeAttribute("data-highlighted");
+			setTimeout(() => hljs.highlightElement(code), 0);
+		});
+	</script>
 
-/*h1 {
-  margin-block: 0.67em;
-  font-size: 2em;
-}*/
+	<script type="module">
+		const API_URL = "https://api.testaustime.fi/users/bluelhf/activity/current";
+		const response = fetch(API_URL);
+		import hljs from './libs/highlight.js/11.9.0/es/highlight.min.js';
+		const code = document.getElementById("now-coding");
 
-</style>
+		addEventListener("load", async () => {
+			const json = await (await response).json();
+			
+			code.textContent = JSON.stringify(json, null, "  ");
 
-<style>/*!
-  Theme: Gruvbox dark, hard
-  Author: Dawid Kurek (dawikur@gmail.com), morhetz (https://github.com/morhetz/gruvbox)
-  License: ~ MIT (or more permissive) [via base16-schemes-source]
-  Maintainer: @highlightjs/core-team
-  Version: 2021.09.0
-*/pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}.hljs{color:#d5c4a1;background:#1d2021}.hljs ::selection,.hljs::selection{background-color:#504945;color:#d5c4a1}.hljs-comment{color:#665c54}.hljs-tag{color:#bdae93}.hljs-operator,.hljs-punctuation,.hljs-subst{color:#d5c4a1}.hljs-operator{opacity:.7}.hljs-bullet,.hljs-deletion,.hljs-name,.hljs-selector-tag,.hljs-template-variable,.hljs-variable{color:#fb4934}.hljs-attr,.hljs-link,.hljs-literal,.hljs-number,.hljs-symbol,.hljs-variable.constant_{color:#fe8019}.hljs-class .hljs-title,.hljs-title,.hljs-title.class_{color:#fabd2f}.hljs-strong{font-weight:700;color:#fabd2f}.hljs-addition,.hljs-code,.hljs-string,.hljs-title.class_.inherited__{color:#b8bb26}.hljs-built_in,.hljs-doctag,.hljs-keyword.hljs-atrule,.hljs-quote,.hljs-regexp{color:#8ec07c}.hljs-attribute,.hljs-function .hljs-title,.hljs-section,.hljs-title.function_,.ruby .hljs-property{color:#83a598}.diff .hljs-meta,.hljs-keyword,.hljs-template-tag,.hljs-type{color:#d3869b}.hljs-emphasis{color:#d3869b;font-style:italic}.hljs-meta,.hljs-meta .hljs-keyword,.hljs-meta .hljs-string{color:#d65d0e}.hljs-meta .hljs-keyword,.hljs-meta-keyword{font-weight:700}</style>
-
-
-<script type="module">
-import hljs from './libs/highlight.js/11.9.0/es/highlight.min.js';
-const code = document.getElementById("now-playing");
-
-addEventListener("load", async () => {
-	const API_URL = "https://api.listenbrainz.org/1/user/ilari/playing-now";
-	const response = await fetch(API_URL);
-	const json = await response.json();	
-	
-	code.textContent = JSON.stringify(json, ["payload", "listens", "track_metadata", "artist_name", "release_name", "track_name"], "  ");
-
-	code.removeAttribute("data-highlighted");
-	setTimeout(() => hljs.highlightElement(code), 0);
-});
-</script>
-
-<script type="module">
-import hljs from './libs/highlight.js/11.9.0/es/highlight.min.js';
-const code = document.getElementById("now-coding");
-
-addEventListener("load", async () => {
-	const API_URL = "https://api.testaustime.fi/users/bluelhf/activity/current";
-	const response = await fetch(API_URL);
-	const json = await response.json();
-	
-	code.textContent = JSON.stringify(json, null, "  ");
-
-	code.removeAttribute("data-highlighted");
-	setTimeout(() => hljs.highlightElement(code), 0);
-});
-</script>
-
+			code.removeAttribute("data-highlighted");
+			setTimeout(() => hljs.highlightElement(code), 0);
+		});
+	</script>
+</head>
 <body>
 	<main>
-		<div class="logo-container">
-			<img loading="lazy"
-			sizes="auto, 678px"	srcset="
-			assets/hello_kitty_onesie/w_100.webp 100w,
-			assets/hello_kitty_onesie/w_333.webp 333w,
-			assets/hello_kitty_onesie/w_491.webp 491w,
-			assets/hello_kitty_onesie/w_560.webp 560w,
-			assets/hello_kitty_onesie/w_621.webp 621w,
-			assets/hello_kitty_onesie/w_678.webp 678w"
-			src="assets/hello_kitty_onesie.webp"
-			class="logo" alt="Me in a hello kitty -onesie">
-		</div>
-		<h1>Hi, I'm Ilari :)</h1>
-		<p>
-			I've found often times people's biographies define them by their actions. Values are more important.
-			My core values are love, resilience, beauty, kindness, and wisdom. Do it right or do it again.
-		</p>
-		<div class="foldable">
-			<div class="column noverflow block-minimum-padded">
-				<h2>Listening now</h2>
-				<noscript class="noscript-frame noverflow flexible growing code-block">
-					<iframe src="https://api.listenbrainz.org/1/user/ilari/playing-now"></iframe>
-				</noscript>
-				<pre class="noverflow flexible growing code-block">
-					<code id="now-playing" class="language-json hljs growing">Fetching information...</code>
-				</pre>
+		<article class="block-minimum-height">
+			<div class="logo-container">
+				<img fetchpriority="high"
+					sizes="(max-width: 1000px) 180px, 285px"	srcset="
+					assets/hello_kitty_onesie/w_100.webp 100w,
+					assets/hello_kitty_onesie/w_333.webp 333w,
+					assets/hello_kitty_onesie/w_491.webp 491w,
+					assets/hello_kitty_onesie/w_560.webp 560w,
+					assets/hello_kitty_onesie/w_621.webp 621w,
+					assets/hello_kitty_onesie/w_678.webp 678w"
+					src="assets/hello_kitty_onesie.webp"
+					class="logo" alt="Me in a hello kitty -onesie">
 			</div>
-			<div class="column noverflow block-minimum-padded">
-				<h2>Coding now</h2>
-				<noscript class="noscript-frame noverflow flexible growing code-block">
-					<iframe src="https://api.testaustime.fi/users/bluelhf/activity/current"></iframe>
-				</noscript>
-				<pre class="noverflow flexible growing code-block">
-					<code id="now-coding" class="language-json hljs growing">Fetching information...</code>
-				</pre>
-			</div>	
-		</div>
-		<noscript><p><small>JavaScript isn't available, so I've put <code>iframe</code> elements in place of the <code>highlight.js</code> blocks</p></small></noscript>
+			<h1>Hi, I'm Ilari <span role="img" aria-label="smiley face">:)</span></h1>
+			<p>
+				I've found often times people's biographies define them by their actions. Values are more important.
+				My core values are love, resilience, beauty, kindness, and wisdom. Do it right or do it again.
+			</p>
+			<div class="foldable">
+				<div class="column noverflow block-minimum-padded">
+					<h2>Listening now</h2>
+					<noscript class="noscript-frame noverflow flexible growing code-block">
+						<iframe title="Currently playing track on ListenBrainz" tabindex="0" src="https://api.listenbrainz.org/1/user/ilari/playing-now"></iframe>
+					</noscript>
+					<pre class="noverflow flexible growing code-block" tabindex="0">
+						<code id="now-playing" class="language-json hljs growing">Fetching information...</code>
+					</pre>
+				</div>
+				<div class="column noverflow block-minimum-padded">
+					<h2>Coding now</h2>
+					<noscript class="noscript-frame noverflow flexible growing code-block">
+						<iframe title="Current coding activity on Testaustime" tabindex="0" src="https://api.testaustime.fi/users/bluelhf/activity/current"></iframe>
+					</noscript>
+					<pre class="noverflow flexible growing code-block" tabindex="0">
+						<code id="now-coding" class="language-json hljs growing">Fetching information...</code>
+					</pre>
+				</div>	
+			</div>
+		</article>
+		<noscript><p><small>JavaScript isn't available, so I've put <code>iframe</code> elements in place of the <code>highlight.js</code> blocks</small></p></noscript>
 	</main>
+	<footer class="detail">
+		<p>
+			<a href="https://to.matrix.kit.edu/#/@ilari:ila.ri.it" aria-label="Matrix profile">Matrix (@ilari:ila.ri.it)</a>
+		</p>
+		<p>
+			<a href="./ilari-suhonen-pgp-key.asc" aria-label="Public Key">Public Key (OpenPGP)</a>
+		</p>
+		<p>
+			<span aria-hidden="true">FP: <code class="inline-code" id="pgp-fingerprint">0520 7FB0 6AB9 7686 71F0  A5A9 6F9B 0062 1357 28D5</code></span>
+			<div class="sr-only">
+				<button onclick="window.a11y.copyFingerprint();">Copy public key fingerprint to clipboard</button>
+				<button onclick="window.a11y.announceFingerprint();">Announce public key fingerprint</button>
+				<div id="fingerprint-announcer" aria-live="polite"></div>
+			</div>
+		</p>
+	</footer>
 </body>
