@@ -1,1 +1,4 @@
 User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-input=no, ai-train=no
+Content-Usage: search=y, ai-use=n, train-ai=n
